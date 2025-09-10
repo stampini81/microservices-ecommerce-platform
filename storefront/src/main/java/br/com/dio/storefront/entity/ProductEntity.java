@@ -1,0 +1,41 @@
+package br.com.dio.storefront.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+import java.util.Objects;
+import java.util.UUID;
+
+@Entity
+@Getter
+@Setter
+@ToString
+public class ProductEntity {
+
+    @Id
+    private UUID id;
+
+    private String name;
+
+    private Boolean active;
+
+    // Novo campo para refletir estoque vindo do warehouse
+    private Integer quantity;
+
+    @Override
+    public boolean equals(final Object o) {
+        if (!(o instanceof ProductEntity that)) return false;
+        return Objects.equals(id, that.id) &&
+                Objects.equals(name, that.name) &&
+                Objects.equals(active, that.active) &&
+                Objects.equals(quantity, that.quantity);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name, active, quantity);
+    }
+}

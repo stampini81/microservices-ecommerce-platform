@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Make Gradle executable
+        run: |
+          chmod +x warehouse/gradlew
+          chmod +x storefront/gradlew
+
+      - name: Build & Test Warehouse
+        run: |
+          cd warehouse
+          ./gradlew test --no-daemon
+
+      - name: Build & Test Storefront
+        run: |
+          cd storefront
+          ./gradlew test --no-daemon
+
+      - name: Build Jars
+        run: |
+          cd warehouse && ./gradlew bootJar --no-daemon && cd ..
+          cd storefront && ./gradlew bootJar --no-daemon && cd ..
